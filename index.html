@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Epithelial Tissue Quiz</title>
+<style>
+:root{--bg:#fdf6f9;--card:#fff;--tx:#2b2430;--ac:#c2185b;--ok:#2e7d32;--no:#c62828;--bd:#e6d3dc}
+@media(prefers-color-scheme:dark){:root{--bg:#1c171b;--card:#272027;--tx:#f3eaf0;--ac:#f06292;--ok:#81c784;--no:#ef9a9a;--bd:#46383f}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);padding:16px}
+.w{max-width:680px;margin:auto}.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px}
+h1{color:var(--ac);margin:0 0 8px;font-size:24px}.bar{height:8px;background:var(--bd);border-radius:8px;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:8px;transition:width .3s}
+.q{font-size:19px;font-weight:600;margin:12px 0}.o{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:2px solid var(--bd);border-radius:12px;background:transparent;color:var(--tx);font-size:16px;cursor:pointer}
+.o:hover:not(:disabled){border-color:var(--ac)}.o.ok{border-color:var(--ok);background:rgba(46,125,50,.15)}.o.no{border-color:var(--no);background:rgba(198,40,40,.15)}
+.b{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-size:16px;cursor:pointer;margin-top:10px}
+.m{margin-top:12px;padding:12px;border-radius:12px;font-size:18px;font-weight:700;text-align:center}.m.ok{color:var(--ok)}.m.no{color:var(--no)}
+.e{font-size:14px;opacity:.85;margin-top:6px;font-weight:400;text-align:left}.t{display:flex;justify-content:space-between;font-size:14px;opacity:.8}
+</style></head><body><div class="w"><div class="c" id="app"></div></div>
+<script>
+// [question, correct, wrong1, wrong2, wrong3, explanation]
+const Q=[
+["Epithelial tissue is derived from which germ layers?","All three (ecto-, meso-, endoderm)","Ectoderm only","Endoderm only","Mesoderm only","Epidermis=ectoderm, GIT lining=endoderm, endothelium=mesoderm."],
+["The endothelium of blood vessels derives from:","Mesoderm","Ectoderm","Endoderm","Neural crest"],
+["The lining of the gastrointestinal tract derives from:","Endoderm","Ectoderm","Mesoderm","Neural crest"],
+["The epidermis of skin derives from:","Ectoderm","Endoderm","Mesoderm","Notochord"],
+["Epithelial tissue is avascular. How does it get nutrition?","Diffusion from underlying connective tissue","Its own capillaries","Lymphatic vessels inside it","Direct contact with air"],
+["Epithelial cells rest on a:","Basement membrane","Cartilage plate","Muscle layer","Fat pad"],
+["The extracellular matrix of epithelium is:","Very little","Abundant","Mainly collagen type I","Calcified"],
+["Epithelial cells are held together by:","Intercellular junctions","Fibroblasts","Elastic fibres","Plasma"],
+["Which statement about nuclear shape is correct?","Flat in squamous, round in cuboidal, oval in columnar","Round in squamous, flat in columnar","Oval in cuboidal, flat in columnar","All nuclei are round"],
+["Microvilli and cilia are found on which pole of the cell?","Apical","Basal","Lateral","Nuclear"],
+["Junctions between epithelial cells are located on the:","Lateral surface","Apical surface only","Basal surface only","Nuclear envelope"],
+["Which epithelium shows FAST regeneration?","Intestinal epithelium","Large glands","Lens","Neuroepithelium of retina"],
+["Epithelium is generally ____ in sensory nerve endings.","Rich","Poor","Completely lacking","Only rich in glands"],
+["Classification of covering epithelium by number of layers includes:","Simple, stratified, pseudostratified","Simple, double, triple","Single, mixed, glandular","Thin, thick, special"],
+["The cell shape name of a stratified epithelium refers to cells in the:","Surface layer","Basal layer","Middle layer","Basement membrane"],
+["Which is NOT a broad class of epithelium?","Adipose epithelium","Surface/lining","Glandular","Germinal"],
+["Germinal epithelium is found in:","Ovary and testis","Skin","Kidney","Lung"],
+["Taste buds are an example of:","Neuroepithelium","Myoepithelium","Germinal epithelium","Transitional epithelium"],
+["Surface view of simple squamous epithelium looks like:","A fried egg","A honeycomb of columns","A brick wall of cubes","Waves"],
+["Simple squamous epithelium lining blood vessels and heart is called:","Endothelium","Mesothelium","Urothelium","Neuroepithelium"],
+["Which serous cavity linings are formed by mesothelium?","Pleura, pericardium, peritoneum","Bladder, ureter, urethra","Stomach, intestine","Trachea, bronchi"],
+["Lining of pulmonary alveoli (gas exchange) consists of:","Type I pneumocytes","Type II pneumocytes only","Goblet cells","Ciliated cells"],
+["In the kidney, simple squamous epithelium lines the:","Parietal layer of Bowman's capsule and loop of Henle","Proximal convoluted tubule","Collecting duct","Distal convoluted tubule"],
+["Simple squamous epithelium also lines the ____ of the cornea.","Inner surface","Outer surface","Stroma","Conjunctival fold"],
+["A function of simple squamous epithelium is:","Gas exchange / diffusion","Mucus secretion","Heavy abrasion resistance","Particle transport by cilia"],
+["Simple squamous epithelium helps reduce friction by:","Lubrication in serous cavities","Keratin production","Having cilia","Having many layers"],
+["In simple cuboidal epithelium the height, width and depth are:","Approximately equal","Height much greater","Width much greater","Variable"],
+["Simple cuboidal cells have ____ nuclei.","Round and central","Flat and central","Oval and basal","Binucleated always"],
+["Cilia on simple cuboidal cells are found in:","Terminal bronchioles","Renal tubules","Thyroid follicles","Ovary surface"],
+["Microvilli on simple cuboidal cells are seen in:","Renal tubules","Terminal bronchioles","Thyroid follicles","Salivary acini"],
+["Which is lined by simple cuboidal epithelium?","Thyroid follicles","Stomach","Esophagus","Trachea"],
+["Covering of the ovary is:","Simple cuboidal epithelium","Simple squamous","Stratified squamous","Transitional"],
+["Intercalated ducts of salivary glands are lined by:","Simple cuboidal epithelium","Pseudostratified columnar","Stratified squamous","Transitional"],
+["Simple columnar cells have ____ nuclei.","Basal oval","Central round","Flat central","Apical round"],
+["The stomach is lined by:","Simple columnar epithelium","Stratified squamous","Simple cuboidal","Pseudostratified"],
+["Striated (brush) border is made of:","Microvilli","Cilia","Stereocilia","Keratin"],
+["Which is lined by simple columnar epithelium?","Gallbladder and renal collecting duct","Alveoli","Urinary bladder","Epidermis"],
+["Which is lined by ciliated simple columnar epithelium?","Uterine (fallopian) tube","Small intestine","Stomach","Gallbladder"],
+["Goblet cells in H&E appear empty/pale because mucinogen:","Is not stained by H&E","Is washed out by water only","Is fat","Is calcium"],
+["Goblet cell mucinogen is positive with which stain?","PAS","Sudan black","Orcein","Silver only"],
+["In pseudostratified epithelium, all cells rest on:","The basal lamina/basement membrane","Each other only","Connective tissue without basement membrane","The surface"],
+["Why does pseudostratified epithelium look stratified?","Nuclei are at different levels","It has many cell layers","It has keratin","It has two basement membranes"],
+["Respiratory epithelium is:","Pseudostratified ciliated columnar with goblet cells","Simple squamous","Stratified cuboidal","Transitional"],
+["Pseudostratified columnar with stereocilia is found in:","Epididymis and ductus deferens","Trachea","Bronchi","Nasal cavity"],
+["Which is lined by pseudostratified ciliated columnar epithelium?","Trachea and primary bronchi","Pharynx","Esophagus","Urethra of female"],
+["The auditory (Eustachian) tube is lined by:","Pseudostratified ciliated columnar","Stratified squamous","Simple cuboidal","Simple squamous"],
+["The membranous part of the male urethra is:","Pseudostratified non-ciliated columnar","Stratified squamous","Transitional","Simple cuboidal"],
+["The basal layer of stratified squamous epithelium is:","Cuboidal/low columnar and mitotically active","Flat and dead","Polygonal with desmosomes","Binucleated umbrella cells"],
+["Middle layer cells of stratified squamous epithelium are:","Polygonal, joined by desmosomes","Flat","Columnar","Ciliated"],
+["Surface cells of stratified squamous epithelium are:","Flattened (squamous)","Cuboidal","Columnar","Dome-shaped"],
+["Basement membrane under stratified squamous epithelium is:","Wavy and clear","Straight and unclear","Absent","Double"],
+["Keratinized stratified squamous epithelium is found in:","Epidermis of skin","Esophagus","Vagina","Mouth cavity"],
+["Superficial cells of keratinized epithelium are:","Dead, filled with keratin","Living with nuclei","Binucleated","Secretory"],
+["Which is non-keratinized stratified squamous?","Esophagus","Epidermis","Trachea","Bladder"],
+["Surface cells of non-keratinized epithelium:","Retain nuclei and metabolic functions","Lose nuclei","Contain keratin","Have cilia"],
+["Non-keratinized stratified squamous lines all EXCEPT:","Trachea","Oral cavity","Vagina","Anal canal (lower half)"],
+["True vocal folds are lined by:","Non-keratinized stratified squamous","Ciliated pseudostratified","Simple columnar","Transitional"],
+["Transitional epithelium is also called:","Urothelium","Mesothelium","Endothelium","Neuroepithelium"],
+["Transitional epithelium lines:","Renal calyces to proximal urethra","Whole urethra","Bladder only","Kidney tubules"],
+["Transitional epithelium in a relaxed bladder has about ____ layers.","6-8","2-3","1","12-15"],
+["Transitional epithelium in a distended bladder has about ____ layers.","2-3","6-8","1","10"],
+["Superficial dome-shaped cells of urothelium are called:","Umbrella (facet) cells","Goblet cells","Basket cells","Clara cells"],
+["Umbrella cells are occasionally:","Binucleated","Ciliated","Keratinized","Anucleate"],
+["The basement membrane of transitional epithelium is:","Not clear, not wavy","Clear and wavy","Absent","Thick and wavy"],
+["Main function of transitional epithelium:","Stretch and protect from hypertonic urine","Absorb nutrients","Secrete enzymes","Gas exchange"],
+["Stratified cuboidal epithelium is found in:","Excretory ducts of sweat and salivary glands","Trachea","Esophagus","Alveoli"],
+["Stratified columnar epithelium is found in:","Conjunctiva and large excretory ducts","Stomach","Thyroid","Epidermis"],
+["Stratified cuboidal and stratified columnar epithelia are:","Rare","The commonest","Only in skin","Only in kidney"],
+["Which gland-product pair is correct?","Sebaceous - lipids","Sweat - proteins","Pancreas - lipids","Thyroid - water"],
+["Sweat glands secrete mainly:","Water and electrolytes","Lipids","Polypeptide hormones","Wax"],
+["Thyroid gland secretes:","Polypeptide hormones","Lipids","Enzymes","Wax"],
+["Glands develop from:","Covering epithelium growing into connective tissue","Muscle","Cartilage","Blood vessels"],
+["Endocrine glands:","Are ductless and secrete into the bloodstream","Have long ducts","Secrete on surface","Have goblet cells only"],
+["Exocrine glands secrete onto:","Epithelial surface directly or via ducts","Into blood only","Into bone","Into lymph nodes"],
+["A mixed (mixocrine) gland, with both exocrine and endocrine parts, is the:","Pancreas","Thyroid","Parotid","Sweat gland"],
+["Parenchyma of a gland is:","Secretory units and their ducts","Capsule and septa","Reticular fibres","Blood vessels"],
+["Stroma of a gland is made of:","Connective tissue (capsule, septa, reticular fibres)","Secretory cells","Ducts","Neurons"],
+["Unicellular exocrine gland example:","Goblet cell","Sweat gland","Parotid","Pancreas"],
+["Multicellular exocrine glands are made of:","Clusters of secretory cells (acini)","One cell","Only ducts","Capillaries"],
+["In a compound gland the ducts:","Branch","Do not branch","Are absent","Are keratinized"],
+["Secretory unit shapes include:","Tubular, acinar (alveolar), tubulo-acinar","Round, square, flat","Simple, compound","Serous, mucous"],
+["Merocrine secretion occurs by:","Exocytosis with no loss of cytoplasm","Pinching off apical cytoplasm","Cell disintegration","Diffusion"],
+["Example of merocrine gland:","Parotid gland","Sebaceous gland","Lactating mammary gland","Ovary"],
+["Apocrine secretion (loss of part of cytoplasm) is seen in:","Lactating mammary gland","Parotid","Sebaceous","Goblet cell"],
+["Holocrine secretion involves:","Disintegration of the whole secretory cell","Exocytosis only","Apical blebs","Hormone release"],
+["Sebaceous glands are:","Holocrine","Merocrine","Apocrine","Endocrine"],
+["Acne vulgaris results from excessive:","Holocrine secretion of sebum and keratin","Merocrine mucus secretion","Apocrine sweat","Hormone deficiency"],
+["Acne at puberty is triggered by a surge of:","Testosterone (steroid hormone)","Insulin","Thyroxine","Oxytocin"],
+["A goblet cell has the shape of:","Inverted flask","Pyramid","Cube","Disc"],
+["In a goblet cell, the expanded apical part is the:","Theca","Stem","Nucleus","Basal lamina"],
+["The nucleus, rER and Golgi of a goblet cell are in the:","Stem (basal region)","Theca","Microvilli","Lumen"],
+["Goblet cell nucleus is:","Basal and flat","Apical and round","Central and round","Absent"],
+["Goblet cell cytoplasm appears:","Basophilic and foamy","Eosinophilic and granular","Clear with keratin","Pigmented"],
+["Hydrated mucinogen becomes:","Mucus","Zymogen","Keratin","Sebum"],
+["Mucous acinus compared with serous acinus has:","A wide lumen","A narrow lumen","No lumen","A keratinized lumen"],
+["Nuclei of mucous cells are:","Flat and basal","Round and basal","Oval and apical","Central"],
+["Serous cells show apical ____ granules.","Zymogen (acidophilic)","Mucinogen","Keratohyalin","Melanin"],
+["Serous cell cytoplasm shows basal basophilia/striations due to:","rER","Golgi only","Lysosomes","Mucin"],
+["Which is a serous gland?","Parotid","Brunner's gland","Goblet cell","Sublingual"],
+["Which is a purely mucous gland?","Duodenal (Brunner) gland","Parotid","Pancreatic acini","Lacrimal"],
+["The submandibular gland is:","Mixed (seromucous)","Pure serous","Pure mucous","Endocrine"],
+["A serous demilune is also called:","Crescent of Gianuzzi","Crypt of Lieberkühn","Islet of Langerhans","Crescent of Henle"],
+["A serous demilune is a cap of serous cells on a:","Mucous acinus","Serous acinus","Duct","Goblet cell"],
+["Lacrimal glands secrete:","Watery secretion","Wax","Fat","Mucus only"],
+["Ceruminous glands of the external ear secrete:","Wax","Tears","Sebum","Milk"],
+["Myoepithelial cells are also called:","Basket cells","Goblet cells","Umbrella cells","Clara cells"],
+["Myoepithelial cells lie between secretory cells and:","The basement membrane","The lumen","The nucleus","The duct only"],
+["Myoepithelial cells contain:","Actin, myosin and intermediate filaments","Keratohyalin","Zymogen","Mucinogen"],
+["Function of myoepithelial cells:","Contract to expel secretions","Secrete mucus","Absorb water","Sense taste"],
+["Myoepithelial cells are found in:","Salivary and sweat glands","Intestine villi","Skin epidermis","Alveoli"],
+["Neuroepithelium consists of:","Sensory and supporting cells","Goblet and ciliated cells","Basal and umbrella cells","Serous and mucous cells"],
+["Organ of Corti is for:","Hearing","Balance","Vision","Taste"],
+["Macula and crista in the inner ear are for:","Balance (equilibrium)","Hearing","Vision","Smell"],
+["Rods and cones in the retina are for:","Vision","Taste","Hearing","Balance"],
+["Which is a function of epithelium?","Protection, absorption, secretion, sensation, selective permeability, excretion","Contraction only","Bone formation","Blood production"],
+["Epithelium of the colon mainly provides:","Protection (barrier)","Gas exchange","Hearing","Stretch"],
+["Absorption is a function of:","Intestinal epithelium","Epidermis","Cornea surface","True vocal folds"]
+];
+const P_OK=["شطورة توتي! 🎉","أشطر دكتورة في العالم! 👩‍⚕️🏆","أحسنتي توتي الحلوة الأمورة الشطورة 🌟💖"];
+const P_NO=["يلا معليش غلطة الشاطر بألف 💪","شكلك تلخبطتي من كثر القراية 😅📚"];
+const R=a=>a[Math.floor(Math.random()*a.length)],S=a=>{a=a.slice();for(let i=a.length;i>1;){let j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const app=document.getElementById('app');let list,i,sc,wrong;
+function home(){app.innerHTML=`<h1>🧫 Epithelial Tissue Quiz</h1><p>${Q.length} questions covering the lecture and your handwritten notes. Order and answers are shuffled each time.</p><button class="b" onclick="start(Q)">Start all questions</button>`}
+function start(l){list=S(l);i=0;sc=0;wrong=[];show()}
+function show(){if(i>=list.length)return end();const q=list[i],o=S(q.slice(1,5));
+app.innerHTML=`<div class="t"><span>Question ${i+1}/${list.length}</span><span>Score ${sc}</span></div><div class="bar"><i style="width:${i/list.length*100}%"></i></div><div class="q">${q[0]}</div><div id="os"></div><div id="fb"></div>`;
+const box=document.getElementById('os');o.forEach(t=>{const b=document.createElement('button');b.className='o';b.textContent=t;b.onclick=()=>ans(b,t,q);box.appendChild(b)})}
+function ans(b,t,q){const ok=t===q[1];[...document.querySelectorAll('.o')].forEach(x=>{x.disabled=true;if(x.textContent===q[1])x.classList.add('ok')});
+if(ok)sc++;else{b.classList.add('no');wrong.push(q)}
+document.getElementById('fb').innerHTML=`<div class="m ${ok?'ok':'no'}" dir="auto">${R(ok?P_OK:P_NO)}${ok?'':`<div class="e">Correct answer: ${q[1]}</div>`}${q[5]?`<div class="e">${q[5]}</div>`:''}</div><button class="b" onclick="i++;show()">${i+1<list.length?'Next ➜':'Finish'}</button>`}
+function end(){const p=Math.round(sc/list.length*100);app.innerHTML=`<h1>Done! ${sc}/${list.length} (${p}%)</h1><p dir="auto">${p>=80?'أشطر دكتورة في العالم! 🏆🎉':p>=50?'حلو توتي، شوية مراجعة وتصيري نار 🔥':'معليش توتي، راجعي وجربي مرة ثانية 💪'}</p><button class="b" onclick="start(Q)">Restart all</button> ${wrong.length?`<button class="b" onclick="start(wrong)">Retry ${wrong.length} mistakes</button>`:''}`}
+home();
+</script></body></html>
